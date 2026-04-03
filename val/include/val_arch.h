@@ -16,19 +16,39 @@
  * The GNU assembler and linker do not support these suffixes (it causes the
  * build process to fail) therefore the suffix is omitted when used in linker
  * scripts and assembler files.
-*/
+ */
 #if defined(__LINKER__) || defined(__ASSEMBLY__)
+#ifndef U
 # define   U(_x)    (_x)
+#endif
+#ifndef UL
 # define  UL(_x)    (_x)
+#endif
+#ifndef ULL
 # define ULL(_x)    (_x)
+#endif
+#ifndef L
 # define   L(_x)    (_x)
+#endif
+#ifndef LL
 # define  LL(_x)    (_x)
+#endif
 #else
+#ifndef U
 # define   U(_x)    (_x##U)
+#endif
+#ifndef UL
 # define  UL(_x)    (_x##UL)
+#endif
+#ifndef ULL
 # define ULL(_x)    (_x##ULL)
+#endif
+#ifndef L
 # define   L(_x)    (_x##L)
+#endif
+#ifndef LL
 # define  LL(_x)    (_x##LL)
+#endif
 #endif
 
 
